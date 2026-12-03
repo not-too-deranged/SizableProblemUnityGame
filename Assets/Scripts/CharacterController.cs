@@ -17,6 +17,10 @@ public class BasicWalker : MonoBehaviour
     private Vector3 velocity;
     private bool isGrounded;
 
+    public float groundedStickForce = -5f;
+    public float coyoteTime = 0.15f;
+    private float lastGroundedTime;
+
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int IsGroundedHash = Animator.StringToHash("IsGrounded");
     private static readonly int JumpHash = Animator.StringToHash("Jump");
@@ -29,30 +33,27 @@ public class BasicWalker : MonoBehaviour
 
     void Update()
     {
-        isGrounded = controller.isGrounded;
-
-        if (isGrounded && velocity.y < 0f)
-        {
-            velocity.y = -2f;
-        }
-
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
 
-        float x = 0f;
-        float z = 0f;
 
+        bool touching = controller.isGrounded;
+        if (touching) lastGroundedTime = Time.time;
+        isGrounded = (Time.time - lastGroundedTime) <= coyoteTime;
+
+        if (touching && velocity.y < 0f)
+            velocity.y = groundedStickForce;
+
+        float x = 0f, z = 0f;
         if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)  x -= 1f;
         if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) x += 1f;
         if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)  z -= 1f;
         if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)    z += 1f;
 
-        Vector3 input = new Vector3(x, 0f, z);
+        Vector3 inputDirection = new Vector3(x, 0f, z).normalized;
 
-        // Camera-relative direction
-        Vector3 inputDirection = Vector3.zero;
         Camera cam = Camera.main;
-        if (cam != null && input.sqrMagnitude > 0.01f)
+        if (cam != null && inputDirection.sqrMagnitude > 0.01f)
         {
             Vector3 fwd = cam.transform.forward;
             fwd.y = 0f;
@@ -62,33 +63,28 @@ public class BasicWalker : MonoBehaviour
             right.y = 0f;
             right.Normalize();
 
-            inputDirection = (fwd * input.z + right * input.x).normalized;
+            inputDirection = (fwd * inputDirection.z + right * inputDirection.x).normalized;
         }
         else
         {
-            inputDirection = input.normalized;
+            inputDirection = inputDirection.normalized;
         }
 
         if (inputDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(inputDirection);
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation,
-                targetRotation,
-                rotationSpeed * Time.deltaTime
-            );
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
-
-        Vector3 move = inputDirection * walkSpeed;
 
         if (isGrounded && keyboard.spaceKey.wasPressedThisFrame)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            if (animator != null) animator.SetTrigger(JumpHash);
+            lastGroundedTime = -100f; // prevent a double jump during the grace period
         }
 
         velocity.y += gravity * Time.deltaTime;
 
+        Vector3 move = inputDirection * walkSpeed;
         controller.Move((move + new Vector3(0f, velocity.y, 0f)) * Time.deltaTime);
 
         if (animator != null)

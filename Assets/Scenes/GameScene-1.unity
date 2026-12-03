@@ -5819,6 +5819,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player: {fileID: 1354998985}
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  distance: 10
+  height: 1
+  pitch: 45
+  sensitivity: 0.15
+  minPitch: 10
+  maxPitch: 80
+  autoRotate: 1
+  blockedFraction: 0.6
+  clearFraction: 0.9
+  searchStep: 15
+  rotateSmoothTime: 0.25
+  manualPauseTime: 1
+  collisionBuffer: 0.3
+  castRadius: 0.2
 --- !u!1 &336432442
 GameObject:
   m_ObjectHideFlags: 0
@@ -34381,8 +34398,9 @@ GameObject:
   - component: {fileID: 1249868989}
   - component: {fileID: 1249868988}
   - component: {fileID: 1249868987}
+  - component: {fileID: 1249868991}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34479,9 +34497,42 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 1, z: 5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1760217775}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -0.061, y: -0.062, z: -0.017}
+--- !u!114 &1249868991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249868986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 5e5ad5215f707413d92c8ca64a0bac23, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &1256903605
 GameObject:
   m_ObjectHideFlags: 0
@@ -37316,6 +37367,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 90b70af2644424aa0a8f54f0d07c6e99, type: 2}
+    - target: {fileID: 5866666021909216657, guid: adccd42815adc4a0a9797b4259b27876, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37369,10 +37424,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5d9ab4d2d3ca4a85a3adc7b4d936f81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicWalker
-  walkSpeed: 5
+  walkSpeed: 3
   rotationSpeed: 10
   jumpHeight: 1.5
   gravity: -20
+  groundedStickForce: -5
+  coyoteTime: 0.15
 --- !u!1 &1358371564
 GameObject:
   m_ObjectHideFlags: 0
@@ -49197,12 +49254,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1760217769}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.091474414, z: -0, w: 0.9958074}
-  m_LocalPosition: {x: 8.2, y: -0.15237, z: 15}
-  m_LocalScale: {x: 2.8473, y: 2.8473, z: 2.8473}
+  m_LocalRotation: {x: 0.0005419915, y: -0.09093535, z: 0.000096332136, w: 0.9958567}
+  m_LocalPosition: {x: 1.6432562, y: -0.16590373, z: 2.998189}
+  m_LocalScale: {x: 0.5694601, y: 2.8472862, z: 0.5694606}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1249868990}
   m_LocalEulerAnglesHint: {x: 0, y: -10.497, z: 0}
 --- !u!1 &1760355317
 GameObject:
@@ -61787,7 +61844,6 @@ SceneRoots:
   - {fileID: 1457537487}
   - {fileID: 170572684}
   - {fileID: 1169673529}
-  - {fileID: 1760217775}
   - {fileID: 1398406780}
   - {fileID: 1459526305}
   - {fileID: 1354998984}

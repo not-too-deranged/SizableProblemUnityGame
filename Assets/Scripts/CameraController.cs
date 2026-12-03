@@ -32,7 +32,19 @@ public class CameraController : MonoBehaviour
 
     void Start()
     {
-        yaw = targetYaw = transform.eulerAngles.y;
+        Vector3 pivot = player.transform.position + Vector3.up * height;
+        Vector3 toCam = transform.position - pivot;
+
+        distance = toCam.magnitude;
+
+        Vector3 e = transform.eulerAngles;
+        yaw = targetYaw = e.y;
+        pitch = Mathf.Clamp(NormalizeAngle(e.x), minPitch, maxPitch);
+    }
+
+    static float NormalizeAngle(float a)
+    {
+        return a > 180f ? a - 360f : a;
     }
 
     void LateUpdate()
