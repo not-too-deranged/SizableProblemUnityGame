@@ -37,41 +37,41 @@ public class BasicWalker : MonoBehaviour
         }
 
         var keyboard = Keyboard.current;
-
-        if (keyboard == null)
-        {
-            return;
-        }
+        if (keyboard == null) return;
 
         float x = 0f;
         float z = 0f;
 
-        if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
-        {
-            x -= 1f;
-        }
+        if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)  x -= 1f;
+        if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) x += 1f;
+        if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)  z -= 1f;
+        if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)    z += 1f;
 
-        if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
-        {
-            x += 1f;
-        }
+        Vector3 input = new Vector3(x, 0f, z);
 
-        if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
+        // Camera-relative direction
+        Vector3 inputDirection = Vector3.zero;
+        Camera cam = Camera.main;
+        if (cam != null && input.sqrMagnitude > 0.01f)
         {
-            z -= 1f;
-        }
+            Vector3 fwd = cam.transform.forward;
+            fwd.y = 0f;
+            fwd.Normalize();
 
-        if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
+            Vector3 right = cam.transform.right;
+            right.y = 0f;
+            right.Normalize();
+
+            inputDirection = (fwd * input.z + right * input.x).normalized;
+        }
+        else
         {
-            z += 1f;
+            inputDirection = input.normalized;
         }
-
-        Vector3 inputDirection = new Vector3(x, 0f, z).normalized;
 
         if (inputDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(inputDirection);
-
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
                 targetRotation,
@@ -84,7 +84,7 @@ public class BasicWalker : MonoBehaviour
         if (isGrounded && keyboard.spaceKey.wasPressedThisFrame)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            animator.SetTrigger(JumpHash);
+            if (animator != null) animator.SetTrigger(JumpHash);
         }
 
         velocity.y += gravity * Time.deltaTime;
