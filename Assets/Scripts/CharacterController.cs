@@ -12,6 +12,12 @@ public class BasicWalker : MonoBehaviour
     public float jumpHeight = 1.5f;
     public float gravity = -20f;
 
+    [Header("Crawling")]
+    public float crawlSpeed = 2f;
+    public float crawlHeight = 0.7f;
+    public float standHeight = 2f;
+
+    private bool isCrawling;
     private CharacterController controller;
     private Animator animator;
     private Vector3 velocity;
@@ -24,6 +30,7 @@ public class BasicWalker : MonoBehaviour
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int IsGroundedHash = Animator.StringToHash("IsGrounded");
     private static readonly int JumpHash = Animator.StringToHash("Jump");
+    private static readonly int IsCrawlingHash = Animator.StringToHash("IsCrawling");
 
     void Start()
     {
@@ -36,6 +43,17 @@ public class BasicWalker : MonoBehaviour
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
 
+        if (keyboard.xKey.wasPressedThisFrame)
+        {
+            if (!isCrawling)
+            {
+                SetCrawl(true);
+            }
+            else if (CanStandUp())
+            {
+                SetCrawl(false);
+            }
+        }
 
         bool touching = controller.isGrounded;
         if (touching) lastGroundedTime = Time.time;
@@ -76,7 +94,7 @@ public class BasicWalker : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
 
-        if (isGrounded && keyboard.spaceKey.wasPressedThisFrame)
+        if (isGrounded && !isCrawling && keyboard.spaceKey.wasPressedThisFrame)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
             lastGroundedTime = -100f; // prevent a double jump during the grace period
@@ -84,13 +102,43 @@ public class BasicWalker : MonoBehaviour
 
         velocity.y += gravity * Time.deltaTime;
 
-        Vector3 move = inputDirection * walkSpeed;
+        float currentSpeed = isCrawling ? crawlSpeed : walkSpeed;
+        Vector3 move = inputDirection * currentSpeed;
+
         controller.Move((move + new Vector3(0f, velocity.y, 0f)) * Time.deltaTime);
 
         if (animator != null)
         {
-            animator.SetFloat(SpeedHash, inputDirection.sqrMagnitude > 0.01f ? 1f : 0f);
+            bool moving = inputDirection.sqrMagnitude > 0.01f;
+
+            animator.SetFloat(SpeedHash, moving ? 1f : 0f);
             animator.SetBool(IsGroundedHash, isGrounded);
+            animator.SetBool(IsCrawlingHash, isCrawling);
+
+            animator.speed = (isCrawling && !moving) ? 0f : 1f;
         }
+    }
+
+        void SetCrawl(bool crawl)
+    {
+        isCrawling = crawl;
+
+        float height = crawl ? crawlHeight : standHeight;
+        controller.height = height;
+        controller.center = new Vector3(0f, height / 2f, 0f);
+    }
+
+    bool CanStandUp()
+    {
+        float radius = controller.radius * 0.9f;
+        float startY = crawlHeight + 0.1f + radius;
+        float endY = standHeight - radius;
+
+        if (endY <= startY) return true;
+
+        Vector3 bottom = transform.position + Vector3.up * startY;
+        Vector3 top = transform.position + Vector3.up * endY;
+
+        return !Physics.CheckCapsule(bottom, top, radius, ~0, QueryTriggerInteraction.Ignore);
     }
 }
