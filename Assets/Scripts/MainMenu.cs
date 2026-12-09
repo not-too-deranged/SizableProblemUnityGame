@@ -3,12 +3,24 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] string gameScene = "GameScene-1";
+    public static bool loadOnStart;
+
+    [SerializeField] string gameScene = "Game";
     [SerializeField] GameObject mainPanel;
     [SerializeField] GameObject rulesPanel;
     [SerializeField] GameObject controlsPanel;
 
-    public void Play() => SceneManager.LoadScene(gameScene);
+    public void Play()
+    {
+        loadOnStart = false;
+        SceneManager.LoadScene(gameScene);
+    }
+
+    public void Continue()
+    {
+        loadOnStart = true;
+        SceneManager.LoadScene(gameScene);
+    }
 
     public void ShowMain()     { Show(mainPanel); }
     public void ShowRules()    { Show(rulesPanel); }

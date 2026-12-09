@@ -56,6 +56,7 @@ public class BasicWalker : MonoBehaviour
     {
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
+        if (Time.timeScale == 0f) return;
 
         // Crawl toggle (X), blocked while grabbing
         if (keyboard.xKey.wasPressedThisFrame && grabbedRb == null)
