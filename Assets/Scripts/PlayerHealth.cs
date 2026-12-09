@@ -13,7 +13,7 @@ public class PlayerHealth : MonoBehaviour
     public float enemyDamageCooldown = 1f;
 
     [Header("Fall damage")]
-    public float minFallSpeed = 16f;      
+    public float minFallSpeed = 20f;      
     public float damagePerSpeed = 5f;   
 
     float currentHealth;
@@ -92,6 +92,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+        Debug.Log($"TakeDamage {amount}\n{System.Environment.StackTrace}");
         if (isDead) return;
         currentHealth = Mathf.Clamp(currentHealth - amount, 0f, maxHealth);
         healthBar.value = currentHealth;
