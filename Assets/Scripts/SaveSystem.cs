@@ -1,5 +1,7 @@
 using System.IO;
 using UnityEngine;
+using System.Collections;
+using TMPro;
 
 [System.Serializable]
 public class SaveData
@@ -31,14 +33,39 @@ public class SaveSystem : MonoBehaviour
 
     public bool HasSave() => File.Exists(FilePath);
 
+    [SerializeField] TMP_Text saveMessage;
+
     public void Save()
     {
-        var data = new SaveData
+        try
         {
-            playerPosition = player.position,
-            playerYRotation = player.eulerAngles.y
-        };
-        File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            var data = new SaveData
+            {
+                playerPosition = player.position,
+                playerYRotation = player.eulerAngles.y
+            };
+            File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            ShowMessage("Game saved");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError(e);
+            ShowMessage("Save failed");
+        }
+    }
+
+    void ShowMessage(string text)
+    {
+        StopAllCoroutines();
+        StartCoroutine(MessageRoutine(text));
+    }
+
+    IEnumerator MessageRoutine(string text)
+    {
+        saveMessage.text = text;
+        saveMessage.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(2f);
+        saveMessage.gameObject.SetActive(false);
     }
 
     public void Load()
