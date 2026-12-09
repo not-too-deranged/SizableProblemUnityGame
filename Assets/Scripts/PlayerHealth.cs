@@ -92,7 +92,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        Debug.Log($"TakeDamage {amount}\n{System.Environment.StackTrace}");
+        //Debug.Log($"TakeDamage {amount}\n{System.Environment.StackTrace}");
         if (isDead) return;
         currentHealth = Mathf.Clamp(currentHealth - amount, 0f, maxHealth);
         healthBar.value = currentHealth;
