@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Camera2
+  - Enemy
   layers:
   - Default
   - TransparentFX

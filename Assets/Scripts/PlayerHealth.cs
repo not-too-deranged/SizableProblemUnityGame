@@ -1,0 +1,109 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PlayerHealth : MonoBehaviour
+{
+    [Header("Health")]
+    public float maxHealth = 100f;
+    public Slider healthBar;
+    public GameObject gameOverPanel;
+
+    [Header("Enemy")]
+    public float enemyDamage = 10f;
+    public float enemyDamageCooldown = 1f;
+
+    [Header("Fall damage")]
+    public float minFallSpeed = 16f;      
+    public float damagePerSpeed = 5f;   
+
+    float currentHealth;
+    bool isDead;
+    float lastEnemyHitTime = -999f;
+
+    CharacterController cc;
+    Rigidbody rb;
+    float lastYVelocity;
+    bool wasGrounded;
+
+    void Start()
+    {
+        cc = GetComponent<CharacterController>();
+        rb = GetComponent<Rigidbody>();
+
+        currentHealth = maxHealth;
+        healthBar.maxValue = maxHealth;
+        healthBar.value = currentHealth;
+        if (gameOverPanel) gameOverPanel.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (isDead) return;
+        if (cc != null) CheckFallCharacterController();
+    }
+
+   
+    void CheckFallCharacterController()
+    {
+        bool grounded = cc.isGrounded;
+        if (grounded && !wasGrounded)
+        {
+            float impact = -lastYVelocity;
+            ApplyFallDamage(impact);
+        }
+        wasGrounded = grounded;
+        lastYVelocity = cc.velocity.y;
+    }
+
+    void FixedUpdate()
+    {
+        if (rb != null) lastYVelocity = rb.linearVelocity.y; 
+    }
+
+    void ApplyFallDamage(float impactSpeed)
+    {
+        //Debug.Log("Landing speed: " + impactSpeed);
+        if (impactSpeed > minFallSpeed)
+            TakeDamage((impactSpeed - minFallSpeed) * damagePerSpeed);
+    }
+
+   
+    void OnCollisionEnter(Collision c)
+    {
+        if (rb != null)
+            ApplyFallDamage(-lastYVelocity); 
+        HandleEnemy(c.gameObject);
+    }
+
+    void OnCollisionStay(Collision c) => HandleEnemy(c.gameObject);
+    void OnTriggerEnter(Collider other) => HandleEnemy(other.gameObject);
+    void OnTriggerStay(Collider other) => HandleEnemy(other.gameObject);
+
+   
+    void OnControllerColliderHit(ControllerColliderHit hit) => HandleEnemy(hit.gameObject);
+
+    void HandleEnemy(GameObject go)
+    {
+        if (isDead || !go.CompareTag("Enemy")) return;
+        if (Time.time - lastEnemyHitTime < enemyDamageCooldown) return;
+        lastEnemyHitTime = Time.time;
+        TakeDamage(enemyDamage);
+    }
+
+    public void TakeDamage(float amount)
+    {
+        if (isDead) return;
+        currentHealth = Mathf.Clamp(currentHealth - amount, 0f, maxHealth);
+        healthBar.value = currentHealth;
+        if (currentHealth <= 0f) Die();
+    }
+
+    void Die()
+    {
+        isDead = true;
+        if (gameOverPanel) gameOverPanel.SetActive(true);
+        Time.timeScale = 0f; // freeze the game
+    }
+
+    
+}
