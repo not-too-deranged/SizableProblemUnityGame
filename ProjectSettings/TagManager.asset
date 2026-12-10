@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Camera2
   - Enemy
+  - Use
   layers:
   - Default
   - TransparentFX
