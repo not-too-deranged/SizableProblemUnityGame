@@ -110,11 +110,14 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         isDead = true;
-        if (gameOverPanel != null) gameOverPanel.SetActive(true);
+        if (gameOverPanel) gameOverPanel.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         Time.timeScale = 0f;
     }
 
-    // Hook this to a Restart button's OnClick
     public void Restart()
     {
         Time.timeScale = 1f;
