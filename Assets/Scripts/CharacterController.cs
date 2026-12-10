@@ -8,6 +8,10 @@ public class BasicWalker : MonoBehaviour
     public float walkSpeed = 5f;
     public float rotationSpeed = 10f;
 
+    [Header("Running")]
+    public float runSpeed = 10f;
+  
+
     [Header("Jumping")]
     public float jumpHeight = 1.5f;
     public float gravity = -20f;
@@ -34,6 +38,7 @@ public class BasicWalker : MonoBehaviour
     private bool isGrounded;
     private bool isCrawling;
     private float lastGroundedTime;
+    private bool isRunning;
 
     private Rigidbody grabbedRb;
     private Collider[] grabbedCols;
@@ -45,6 +50,8 @@ public class BasicWalker : MonoBehaviour
     private static readonly int IsCrawlingHash = Animator.StringToHash("IsCrawling");
     private static readonly int IsPushingHash = Animator.StringToHash("IsPushing");
     private static readonly int IsPullingHash = Animator.StringToHash("IsPulling");
+    private static readonly int IsRunningHash = Animator.StringToHash("IsRunning");
+
 
     void Start()
     {
@@ -120,8 +127,12 @@ public class BasicWalker : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
 
         // Horizontal movement
-        float currentSpeed = isCrawling ? crawlSpeed : walkSpeed;
+        bool moving = inputDirection.sqrMagnitude > 0.01f;
+        isRunning = keyboard.rKey.isPressed && moving && !isCrawling && grabbedRb == null;
+
+        float currentSpeed = isCrawling ? crawlSpeed : (isRunning ? runSpeed : walkSpeed);
         Vector3 move = inputDirection * currentSpeed;
+            
 
         float axis = 0f;
         if (grabbedRb != null)
@@ -147,13 +158,13 @@ public class BasicWalker : MonoBehaviour
         // Animator
         if (animator != null)
         {
-            bool moving = inputDirection.sqrMagnitude > 0.01f;
             bool pushing = grabbedRb != null && axis > 0.1f;
             bool pulling = grabbedRb != null && axis < -0.1f;
 
             animator.SetFloat(SpeedHash, moving && grabbedRb == null ? 1f : 0f);
             animator.SetBool(IsGroundedHash, isGrounded);
             animator.SetBool(IsCrawlingHash, isCrawling);
+            animator.SetBool(IsRunningHash, isRunning);
             animator.SetBool(IsPushingHash, pushing);
             animator.SetBool(IsPullingHash, pulling);
 

@@ -11,6 +11,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Enemy")]
     public float enemyDamage = 10f;
     public float enemyDamageCooldown = 1f;
+    public float touchPadding = 0.1f; 
 
     [Header("Fall damage")]
     public float minFallSpeed = 20f;      
@@ -39,7 +40,11 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         if (isDead) return;
-        if (cc != null) CheckFallCharacterController();
+        if (cc != null)
+        {
+            CheckFallCharacterController();
+            CheckEnemyContact();
+        }
     }
 
    
@@ -68,7 +73,7 @@ public class PlayerHealth : MonoBehaviour
     }
 
    
-    void OnCollisionEnter(Collision c)
+    /*void OnCollisionEnter(Collision c)
     {
         if (rb != null)
             ApplyFallDamage(-lastYVelocity); 
@@ -77,14 +82,34 @@ public class PlayerHealth : MonoBehaviour
 
     void OnCollisionStay(Collision c) => HandleEnemy(c.gameObject);
     void OnTriggerEnter(Collider other) => HandleEnemy(other.gameObject);
-    void OnTriggerStay(Collider other) => HandleEnemy(other.gameObject);
+    void OnTriggerStay(Collider other) => HandleEnemy(other.gameObject); */
 
    
     void OnControllerColliderHit(ControllerColliderHit hit) => HandleEnemy(hit.gameObject);
 
+    void CheckEnemyContact()
+    {
+        float radius = cc.radius + touchPadding;
+        Vector3 center = transform.TransformPoint(cc.center);
+        float half = Mathf.Max(cc.height / 2f - cc.radius, 0f);
+        Vector3 p1 = center + Vector3.up * half;
+        Vector3 p2 = center - Vector3.up * half;
+
+        Collider[] hits = Physics.OverlapCapsule(p1, p2, radius, ~0, QueryTriggerInteraction.Collide);
+        foreach (var h in hits)
+        {
+            if (h.CompareTag("Enemy") || h.transform.root.CompareTag("Enemy"))
+            {
+                HandleEnemy(h.gameObject);
+                break;
+            }
+        }
+    }
+
     void HandleEnemy(GameObject go)
     {
-        if (isDead || !go.CompareTag("Enemy")) return;
+        if (isDead) return;
+        if (!go.CompareTag("Enemy") && !go.transform.root.CompareTag("Enemy")) return;
         if (Time.time - lastEnemyHitTime < enemyDamageCooldown) return;
         lastEnemyHitTime = Time.time;
         TakeDamage(enemyDamage);
@@ -105,6 +130,8 @@ public class PlayerHealth : MonoBehaviour
         if (gameOverPanel) gameOverPanel.SetActive(true);
         Time.timeScale = 0f; // freeze the game
     }
+
+
 
     
 }
