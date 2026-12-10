@@ -1,91 +1,76 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(CharacterController))]
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     public float maxHealth = 100f;
     public Slider healthBar;
+    public Image fillImage;                  // the Slider's Fill object
+    public Color fullColor = Color.green;
+    public Color lowColor = Color.red;
     public GameObject gameOverPanel;
 
-    [Header("Enemy")]
-    public float enemyDamage = 10f;
-    public float enemyDamageCooldown = 1f;
-    public float touchPadding = 0.1f; 
+    [Header("Enemy contact")]
+    public float enemyDamage = 5f;
+    public float enemyDamageCooldown = 0.5f; // 5 / 0.5s = 10 damage per second
+    public float touchPadding = 0.1f;
 
     [Header("Fall damage")]
-    public float minFallSpeed = 20f;      
-    public float damagePerSpeed = 5f;   
+    public float minFallSpeed = 12f;         // landing speed with no damage
+    public float damagePerSpeed = 5f;
+    public bool debugLogs = false;
 
     float currentHealth;
     bool isDead;
     float lastEnemyHitTime = -999f;
 
     CharacterController cc;
-    Rigidbody rb;
-    float lastYVelocity;
-    bool wasGrounded;
+    bool wasGrounded = true;
+    float peakFallSpeed;
 
     void Start()
     {
         cc = GetComponent<CharacterController>();
-        rb = GetComponent<Rigidbody>();
-
         currentHealth = maxHealth;
-        healthBar.maxValue = maxHealth;
-        healthBar.value = currentHealth;
-        if (gameOverPanel) gameOverPanel.SetActive(false);
+
+        if (healthBar != null)
+        {
+            healthBar.maxValue = maxHealth;
+            healthBar.value = currentHealth;
+        }
+        if (fillImage != null) fillImage.color = fullColor;
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        Time.timeScale = 1f;
     }
 
     void Update()
     {
         if (isDead) return;
-        if (cc != null)
-        {
-            CheckFallCharacterController();
-            CheckEnemyContact();
-        }
+        CheckFall();
+        CheckEnemyContact();
     }
 
-   
-    void CheckFallCharacterController()
+    void CheckFall()
     {
         bool grounded = cc.isGrounded;
+
+        if (!grounded)
+            peakFallSpeed = Mathf.Max(peakFallSpeed, -cc.velocity.y);
+
         if (grounded && !wasGrounded)
         {
-            float impact = -lastYVelocity;
-            ApplyFallDamage(impact);
+            if (debugLogs) Debug.Log("Landing speed: " + peakFallSpeed);
+            if (peakFallSpeed > minFallSpeed)
+                TakeDamage((peakFallSpeed - minFallSpeed) * damagePerSpeed);
+            peakFallSpeed = 0f;
         }
+        if (grounded) peakFallSpeed = 0f;
+
         wasGrounded = grounded;
-        lastYVelocity = cc.velocity.y;
     }
-
-    void FixedUpdate()
-    {
-        if (rb != null) lastYVelocity = rb.linearVelocity.y; 
-    }
-
-    void ApplyFallDamage(float impactSpeed)
-    {
-        //Debug.Log("Landing speed: " + impactSpeed);
-        if (impactSpeed > minFallSpeed)
-            TakeDamage((impactSpeed - minFallSpeed) * damagePerSpeed);
-    }
-
-   
-    /*void OnCollisionEnter(Collision c)
-    {
-        if (rb != null)
-            ApplyFallDamage(-lastYVelocity); 
-        HandleEnemy(c.gameObject);
-    }
-
-    void OnCollisionStay(Collision c) => HandleEnemy(c.gameObject);
-    void OnTriggerEnter(Collider other) => HandleEnemy(other.gameObject);
-    void OnTriggerStay(Collider other) => HandleEnemy(other.gameObject); */
-
-   
-    void OnControllerColliderHit(ControllerColliderHit hit) => HandleEnemy(hit.gameObject);
 
     void CheckEnemyContact()
     {
@@ -100,38 +85,39 @@ public class PlayerHealth : MonoBehaviour
         {
             if (h.CompareTag("Enemy") || h.transform.root.CompareTag("Enemy"))
             {
-                HandleEnemy(h.gameObject);
-                break;
+                if (Time.time - lastEnemyHitTime < enemyDamageCooldown) return;
+                lastEnemyHitTime = Time.time;
+                TakeDamage(enemyDamage);
+                return;
             }
         }
     }
 
-    void HandleEnemy(GameObject go)
-    {
-        if (isDead) return;
-        if (!go.CompareTag("Enemy") && !go.transform.root.CompareTag("Enemy")) return;
-        if (Time.time - lastEnemyHitTime < enemyDamageCooldown) return;
-        lastEnemyHitTime = Time.time;
-        TakeDamage(enemyDamage);
-    }
-
     public void TakeDamage(float amount)
     {
-        //Debug.Log($"TakeDamage {amount}\n{System.Environment.StackTrace}");
         if (isDead) return;
         currentHealth = Mathf.Clamp(currentHealth - amount, 0f, maxHealth);
-        healthBar.value = currentHealth;
+
+        if (healthBar != null) healthBar.value = currentHealth;
+        if (fillImage != null)
+        {
+            fillImage.color = Color.Lerp(lowColor, fullColor, currentHealth / maxHealth);
+            fillImage.enabled = currentHealth > 0f;
+        }
         if (currentHealth <= 0f) Die();
     }
 
     void Die()
     {
         isDead = true;
-        if (gameOverPanel) gameOverPanel.SetActive(true);
-        Time.timeScale = 0f; // freeze the game
+        if (gameOverPanel != null) gameOverPanel.SetActive(true);
+        Time.timeScale = 0f;
     }
 
-
-
-    
+    // Hook this to a Restart button's OnClick
+    public void Restart()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 }

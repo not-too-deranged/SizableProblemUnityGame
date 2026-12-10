@@ -16,14 +16,21 @@ public class EnemyMovement : MonoBehaviour
         navMeshAgent = GetComponent<NavMeshAgent>();
     }
 
- // Update is called once per frame.
- void Update()
-    {
- // If there's a reference to the player...
- if (player != null)
-        {    
- // Set the enemy's destination to the player's current position.
-            navMeshAgent.SetDestination(player.position);
-        }
-    }
+   public float stopDistance = 1.2f;
+
+   void Update()
+   {
+      if (player == null) return;
+
+      float dist = Vector3.Distance(transform.position, player.position);
+      if (dist > stopDistance)
+      {
+         navMeshAgent.isStopped = false;
+         navMeshAgent.SetDestination(player.position);
+      }
+      else
+      {
+         navMeshAgent.isStopped = true;
+      }
+}
 }
