@@ -1657,7 +1657,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CONTROLS\n\nW / Up Arrow \u2013 Move forward\nS / Down Arrow \u2013 Move backward\nA / Left Arrow \u2013 Move left\nD / Right Arrow \u2013 Move right\nSpace \u2013 Jump\nX \u2013 Crawl / Stand up\nE \u2013 Push\nI  \u2013  Open Inventory\n1, 2, 3, \u2013  Change Camera\n\nTips:\n- Movement is relative to the camera.\n- You can't jump while crawling.\n- You can't stand up if something is above you."
+  m_text: "CONTROLS\n\nW / Up Arrow \u2013 Move forward\nS / Down Arrow \u2013 Move backward\nA / Left Arrow \u2013 Move left\nD / Right Arrow \u2013 Move right\nSpace \u2013 Jump\nX \u2013 Crawl / Stand up\nE \u2013 Push/Pull/Grab\nI  \u2013  Open Inventory\nEsc \u2013  Open Menu\n1, 2, 3, \u2013  Change Camera\nScroll \u2013  Zoom Camera\n\nTips:\n- Movement is relative to the camera.\n- You can't jump while crawling.\n- You can't stand up if something is above you."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
