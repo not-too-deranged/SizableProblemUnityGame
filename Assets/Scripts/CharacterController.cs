@@ -31,6 +31,7 @@ public class BasicWalker : MonoBehaviour
     public float grabSpeed = 1.5f;
     public LayerMask grabMask = ~0;
     public bool debugLogs = true;
+    public Rigidbody GrabbedRb => grabbedRb;
 
     private CharacterController controller;
     private Animator animator;
