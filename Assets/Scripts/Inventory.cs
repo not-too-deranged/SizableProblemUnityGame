@@ -47,10 +47,11 @@ public class Inventory : MonoBehaviour
         messageGroup.alpha = 0f;
     }
 
-    // Called when a puzzle is completed
+  
     public bool Grant(int id)
     {
-        if (granted[id]) return false; // can never be received twice
+        Debug.Log("Grant called for item " + id + ", already granted: " + granted[id]);
+        if (granted[id]) return false; 
         granted[id] = true;
         slots[id].SetActive(true);
         ShowMessage("Received " + itemNames[id]);
@@ -67,7 +68,6 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
-    // Optional: hook to a slot's Button OnClick
     public void OnSlotClicked(int id) { Use(id); }
 
     private void ShowMessage(string msg)

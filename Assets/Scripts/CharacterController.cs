@@ -137,17 +137,16 @@ public class BasicWalker : MonoBehaviour
         float axis = 0f;
         if (grabbedRb != null)
         {
-            axis = Vector3.Dot(inputDirection, grabDirection); // +1 push, -1 pull
+            axis = Vector3.Dot(inputDirection, grabDirection); 
             move = grabDirection * axis * grabSpeed;
 
-            if (debugLogs && Mathf.Abs(axis) > 0.01f)
-                Debug.Log("axis: " + axis + " dir: " + grabDirection);
+            /*if (debugLogs && Mathf.Abs(axis) > 0.01f)
+                Debug.Log("axis: " + axis + " dir: " + grabDirection);*/
         }
 
         Vector3 before = transform.position;
         controller.Move((move + new Vector3(0f, velocity.y, 0f)) * Time.deltaTime);
 
-        // Carry the grabbed object with the character
         if (grabbedRb != null)
         {
             Vector3 delta = transform.position - before;
@@ -205,6 +204,13 @@ public class BasicWalker : MonoBehaviour
         if (Physics.Raycast(origin, transform.forward, out RaycastHit hit, grabReach, grabMask, QueryTriggerInteraction.Ignore)
             && hit.rigidbody != null)
         {
+            var collectible = hit.collider.GetComponentInParent<CollectibleItem>();
+            if (collectible != null)
+            {
+                collectible.Collect();
+                return; // goes straight to the inventory, nothing is carried
+            }
+
             grabbedRb = hit.rigidbody;
             grabbedCols = grabbedRb.GetComponentsInChildren<Collider>();
 
@@ -227,7 +233,6 @@ public class BasicWalker : MonoBehaviour
             Debug.Log("Grab failed: nothing with a Rigidbody in front");
         }
     }
-
     void Release()
     {
         if (grabbedRb == null) return;
