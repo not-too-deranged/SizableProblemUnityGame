@@ -14,7 +14,7 @@ public class CameraController : MonoBehaviour
     [Header("Zoom")]
     public float minDistance = 3f;
     public float maxDistance = 20f;
-    public float zoomSpeed = 0.01f;      // scroll units are ~120 per notch
+    public float zoomSpeed = 0.01f;
     public float zoomSmoothTime = 0.15f;
 
     [Header("Manual orbit")]
@@ -22,20 +22,16 @@ public class CameraController : MonoBehaviour
     public float minPitch = 15f;
     public float maxPitch = 80f;
 
-    [Header("Auto rotate")]
-    public bool autoRotate = true;
-    [Range(0.2f, 0.9f)] public float blockedFraction = 0.6f;
-    [Range(0.5f, 1f)]   public float clearFraction   = 0.9f;
-    public float searchStep = 15f;
-    public float rotateSmoothTime = 0.25f;
-    public float manualPauseTime = 1f;
-
     [Header("Collision")]
     public float collisionBuffer = 0.3f;
     public float castRadius = 0.2f;
+    public float ignoreNearPlayerRadius = 2f;   
+    public bool ignoreMovableBodies = true;     
 
-    private float yaw, targetYaw, yawVel, lastManualTime = -10f;
-    private float targetDistance, distanceVel;
+    private readonly RaycastHit[] hits = new RaycastHit[16];
+
+
+    private float yaw, targetDistance, distanceVel;
 
     void Start()
     {
@@ -46,7 +42,7 @@ public class CameraController : MonoBehaviour
         targetDistance = distance;
 
         Vector3 e = transform.eulerAngles;
-        yaw = targetYaw = e.y;
+        yaw = e.y;
         pitch = Mathf.Clamp(NormalizeAngle(e.x), minPitch, maxPitch);
     }
 
@@ -61,56 +57,54 @@ public class CameraController : MonoBehaviour
         Vector3 pivot = player.transform.position + Vector3.up * height;
 
         var mouse = Mouse.current;
-
-        // Zoom
         if (mouse != null)
         {
             float scroll = mouse.scroll.ReadValue().y;
             if (Mathf.Abs(scroll) > 0.01f)
                 targetDistance = Mathf.Clamp(targetDistance - scroll * zoomSpeed,
                                              minDistance, maxDistance);
+
+            if (mouse.rightButton.isPressed)
+            {
+                Vector2 d = mouse.delta.ReadValue();
+                yaw += d.x * sensitivity;
+                pitch = Mathf.Clamp(pitch - d.y * sensitivity, minPitch, maxPitch);
+            }
         }
         distance = Mathf.SmoothDamp(distance, targetDistance, ref distanceVel, zoomSmoothTime);
 
-        if (mouse != null && mouse.rightButton.isPressed)
-        {
-            Vector2 d = mouse.delta.ReadValue();
-            targetYaw += d.x * sensitivity;
-            pitch = Mathf.Clamp(pitch - d.y * sensitivity, minPitch, maxPitch);
-            yaw = targetYaw;
-            lastManualTime = Time.time;
-        }
-        else if (autoRotate && Time.time - lastManualTime > manualPauseTime)
-        {
-            if (FreeDistance(pivot, targetYaw) < distance * blockedFraction)
-                targetYaw = FindClearYaw(pivot, targetYaw);
-        }
-
-        yaw = Mathf.SmoothDampAngle(yaw, targetYaw, ref yawVel, rotateSmoothTime);
-
         Quaternion rot = Quaternion.Euler(pitch, yaw, 0f);
-        float dist = FreeDistance(pivot, yaw);
-        transform.position = pivot + rot * Vector3.back * dist;
+        transform.position = pivot + rot * Vector3.back * FreeDistance(pivot, rot);
         transform.rotation = rot;
     }
 
-    float FreeDistance(Vector3 pivot, float yawAngle)
+    float FreeDistance(Vector3 pivot, Quaternion rot)
     {
-        Vector3 dir = Quaternion.Euler(pitch, yawAngle, 0f) * Vector3.back;
-        if (obstacleMask.value != 0 &&
-            Physics.SphereCast(pivot, castRadius, dir, out RaycastHit hit,
-                               distance, obstacleMask, QueryTriggerInteraction.Ignore))
-            return Mathf.Max(hit.distance - collisionBuffer, 0.5f);
-        return distance;
-    }
+        if (obstacleMask.value == 0) return distance;
 
-    float FindClearYaw(Vector3 pivot, float from)
-    {
-        for (float a = searchStep; a <= 180f; a += searchStep)
+        Vector3 dir = rot * Vector3.back;
+        int n = Physics.SphereCastNonAlloc(pivot, castRadius, dir, hits, distance,
+                                        obstacleMask, QueryTriggerInteraction.Ignore);
+
+        Vector3 playerPos = player.transform.position;
+        float best = float.MaxValue;
+
+        for (int i = 0; i < n; i++)
         {
-            if (FreeDistance(pivot, from + a) >= distance * clearFraction) return from + a;
-            if (FreeDistance(pivot, from - a) >= distance * clearFraction) return from - a;
+            Collider c = hits[i].collider;
+            if (c.transform.IsChildOf(player.transform)) continue;
+
+            if (ignoreMovableBodies && c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic)
+                continue;
+
+            Vector3 closest = c.ClosestPoint(playerPos);
+            if ((closest - playerPos).sqrMagnitude < ignoreNearPlayerRadius * ignoreNearPlayerRadius)
+                continue;
+
+            if (hits[i].distance < best) best = hits[i].distance;
         }
-        return from;
+
+        if (best == float.MaxValue) return distance;
+        return Mathf.Clamp(best - collisionBuffer, minDistance, distance);
     }
 }
