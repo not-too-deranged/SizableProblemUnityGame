@@ -36,13 +36,18 @@ public class Inventory : MonoBehaviour
     [SerializeField] private float messageDuration = 2.5f;
     [SerializeField] private float fadeTime = 0.5f;
 
-    private bool[] granted = new bool[10]; // ever received
-    private bool[] used = new bool[10];
     private Coroutine messageRoutine;
+
+    private bool[] granted;
+    private bool[] used;
+
+    public event System.Action<int> ItemUsed;
 
     void Awake()
     {
         Instance = this;
+        granted = new bool[slots.Length];
+        used = new bool[slots.Length];
         foreach (var s in slots) s.SetActive(false);
         messageGroup.alpha = 0f;
     }
@@ -65,12 +70,13 @@ public class Inventory : MonoBehaviour
         if (!Has(id)) return false;
         used[id] = true;
         slots[id].SetActive(false);
+        ItemUsed?.Invoke(id);
         return true;
     }
 
     public void OnSlotClicked(int id) { Use(id); }
 
-    private void ShowMessage(string msg)
+    public void ShowMessage(string msg)
     {
         messageText.text = msg;
         if (messageRoutine != null) StopCoroutine(messageRoutine);
