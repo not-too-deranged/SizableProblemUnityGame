@@ -7,7 +7,6 @@ public class FlowerPot : MonoBehaviour
     [SerializeField] private int[] ingredientIds = new int[3];
     [SerializeField] private GameObject flower;    
     [SerializeField] private float growTime = 2f;
-    [SerializeField] private string successMessage = "The flower has bloomed";
     [SerializeField] private int rewardItemId = -1; 
 
     private bool playerNear;
@@ -37,7 +36,6 @@ public class FlowerPot : MonoBehaviour
         foreach (int id in ingredientIds) Inventory.Instance.Use(id);
 
         planted = true;
-        Inventory.Instance.ShowMessage(successMessage);
         StartCoroutine(Grow());
     }
 
