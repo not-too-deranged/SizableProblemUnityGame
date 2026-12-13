@@ -44033,7 +44033,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1196921268}
 --- !u!33 &86714693
@@ -45284,7 +45284,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1648178795}
 --- !u!33 &95519164
@@ -46532,7 +46532,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1320174582}
 --- !u!33 &101796504
@@ -99912,7 +99912,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 916486965}
 --- !u!33 &151085289
@@ -116311,7 +116311,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 344707045}
 --- !u!33 &209648671
@@ -117862,7 +117862,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 650845403}
 --- !u!33 &221962911
@@ -119187,7 +119187,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1180364882}
 --- !u!33 &235741018
@@ -122697,7 +122697,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 48782663}
 --- !u!33 &259472105
@@ -125946,7 +125946,11 @@ PrefabInstance:
     - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 830091088}
+      objectReference: {fileID: 784904340}
+    - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2849457843541259030, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -126006,7 +126010,11 @@ PrefabInstance:
     - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1878152610}
+      objectReference: {fileID: 1617941937}
+    - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4152046086704842561, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -126014,7 +126022,11 @@ PrefabInstance:
     - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 378338587}
+      objectReference: {fileID: 1827510239}
+    - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5675519266366582078, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -126022,7 +126034,11 @@ PrefabInstance:
     - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 147874797}
+      objectReference: {fileID: 2030668240}
+    - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6632322095617912476, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -129120,7 +129136,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 875332178}
 --- !u!33 &300731595
@@ -176758,7 +176774,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 288867181}
 --- !u!33 &313556018
@@ -177600,7 +177616,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 179938460}
 --- !u!33 &314156996
@@ -186032,7 +186048,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 189968102}
 --- !u!33 &370117573
@@ -187482,7 +187498,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 553178615}
 --- !u!33 &370660761
@@ -244869,7 +244885,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 586193429}
 --- !u!33 &541258514
@@ -288695,7 +288711,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 46447073}
 --- !u!33 &606106285
@@ -303814,7 +303830,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1992731804}
 --- !u!33 &627885015
@@ -304167,7 +304183,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1525558707}
 --- !u!33 &633134959
@@ -306403,7 +306419,11 @@ PrefabInstance:
     - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 282473996}
+      objectReference: {fileID: 261285795}
+    - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2849457843541259030, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -306463,7 +306483,11 @@ PrefabInstance:
     - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1213041886}
+      objectReference: {fileID: 140605276}
+    - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4152046086704842561, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -306471,7 +306495,11 @@ PrefabInstance:
     - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1259723127}
+      objectReference: {fileID: 1967354643}
+    - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5675519266366582078, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -306479,7 +306507,11 @@ PrefabInstance:
     - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 622914859}
+      objectReference: {fileID: 81146551}
+    - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6632322095617912476, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -323462,7 +323494,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1737431670}
 --- !u!33 &698257860
@@ -328118,7 +328150,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1981375063}
 --- !u!33 &729134784
@@ -332292,7 +332324,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1046170447}
 --- !u!33 &757690164
@@ -378844,7 +378876,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1483864419}
 --- !u!33 &838774192
@@ -380976,6 +381008,10 @@ PrefabInstance:
     - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 1638144545}
+    - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2849457843541259030, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
@@ -381036,6 +381072,10 @@ PrefabInstance:
     - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 260490499}
+    - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4152046086704842561, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
@@ -381044,6 +381084,10 @@ PrefabInstance:
     - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 1573547107}
+    - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5675519266366582078, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
@@ -381052,6 +381096,10 @@ PrefabInstance:
     - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 1717603028}
+    - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6632322095617912476, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
@@ -421197,7 +421245,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 650348603}
 --- !u!33 &901988150
@@ -441361,7 +441409,11 @@ PrefabInstance:
     - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1638144545}
+      objectReference: {fileID: 282473996}
+    - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2849457843541259030, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -441421,7 +441473,11 @@ PrefabInstance:
     - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 260490499}
+      objectReference: {fileID: 1213041886}
+    - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4152046086704842561, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -441429,7 +441485,11 @@ PrefabInstance:
     - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1573547107}
+      objectReference: {fileID: 1259723127}
+    - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5675519266366582078, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -441437,7 +441497,11 @@ PrefabInstance:
     - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1717603028}
+      objectReference: {fileID: 622914859}
+    - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6632322095617912476, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -501931,7 +501995,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1532223836}
 --- !u!33 &1107066770
@@ -503393,7 +503457,11 @@ PrefabInstance:
     - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 261285795}
+      objectReference: {fileID: 830091088}
+    - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2849457843541259030, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -503453,7 +503521,11 @@ PrefabInstance:
     - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 140605276}
+      objectReference: {fileID: 1878152610}
+    - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4152046086704842561, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -503461,7 +503533,11 @@ PrefabInstance:
     - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1967354643}
+      objectReference: {fileID: 378338587}
+    - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5675519266366582078, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -503469,7 +503545,11 @@ PrefabInstance:
     - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 81146551}
+      objectReference: {fileID: 147874797}
+    - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6632322095617912476, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -511924,7 +512004,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 96191517}
 --- !u!33 &1222006626
@@ -514913,7 +514993,11 @@ PrefabInstance:
     - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 784904340}
+      objectReference: {fileID: 1704692299}
+    - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2849457843541259030, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -514973,7 +515057,11 @@ PrefabInstance:
     - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1617941937}
+      objectReference: {fileID: 833164757}
+    - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4152046086704842561, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -514981,7 +515069,11 @@ PrefabInstance:
     - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1827510239}
+      objectReference: {fileID: 1436389851}
+    - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5675519266366582078, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -514989,7 +515081,11 @@ PrefabInstance:
     - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 2030668240}
+      objectReference: {fileID: 130735010}
+    - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6632322095617912476, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -519472,7 +519568,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 950105594}
 --- !u!33 &1279036084
@@ -576273,7 +576369,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 944131772}
 --- !u!33 &1352204817
@@ -598635,7 +598731,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 695561806}
 --- !u!33 &1441783435
@@ -603314,7 +603410,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 70999244}
 --- !u!33 &1491402933
@@ -608475,7 +608571,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1219324178}
 --- !u!33 &1546039287
@@ -647173,7 +647269,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 679567546}
 --- !u!33 &1646711337
@@ -667991,7 +668087,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1175822507}
 --- !u!33 &1703700753
@@ -671135,7 +671231,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 983803272}
 --- !u!33 &1716404644
@@ -672142,7 +672238,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 30109013}
 --- !u!33 &1726291709
@@ -764127,7 +764223,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1406784503}
 --- !u!33 &1930223307
@@ -766496,7 +766592,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 652298043}
 --- !u!33 &1946011486
@@ -769027,7 +769123,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 153264254}
 --- !u!33 &1964074019
@@ -770284,7 +770380,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 730030950}
 --- !u!33 &1966819274
@@ -776093,7 +776189,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2130474882}
 --- !u!33 &1986535716
@@ -832667,6 +832763,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2129040792}
+    - target: {fileID: 2608311228349748418, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2849457843541259030, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -832715,6 +832815,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 346485787}
+    - target: {fileID: 3975644355183749075, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4152046086704842561, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -832727,6 +832831,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2047887134}
+    - target: {fileID: 5137088304492143360, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5675519266366582078, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -832735,6 +832843,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1445367178}
+    - target: {fileID: 5881369993762060900, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6632322095617912476, guid: bf997ee7c75c445158a6eac32c5951a3, type: 3}
       propertyPath: m_Mesh
       value: 
