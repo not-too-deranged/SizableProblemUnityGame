@@ -82,8 +82,10 @@ public class FreezableProp : MonoBehaviour
 
     public void ResetProp()
     {
+        Debug.Log("ResetProp called on " + name, this);
+        Debug.Log(System.Environment.StackTrace);
         Freeze();
         transform.SetPositionAndRotation(startPos, startRot);
     }
-    
+        
 }

@@ -5,7 +5,7 @@ public class CameraController : MonoBehaviour
 {
     public GameObject player;
     public Transform scaleSource;
-    public LayerMask obstacleMask;        
+    public LayerMask obstacleMask;           // must contain your walls
 
     [Header("Framing (values at the starting character size)")]
     public float distance = 10f;
@@ -23,19 +23,21 @@ public class CameraController : MonoBehaviour
     public float minPitch = 15f;
     public float maxPitch = 80f;
 
-    [Header("Pan around walls")]
-    [Range(0.2f, 0.95f)] public float blockedFraction = 0.55f;
+    [Header("Pan around walls (maxPanAngle 0 = off)")]
+    [Range(0.2f, 0.95f)] public float blockedFraction = 0.35f;
     [Range(0.5f, 1f)]    public float clearFraction   = 0.85f;
     public float searchStep = 10f;
-    public float panSmoothTime = 0.35f;
-    public float blockedDelay = 0.4f;
-    public float maxPanAngle = 90f;
+    public float panSmoothTime = 0.6f;
+    public float blockedDelay = 0.8f;
+    public float maxPanAngle = 60f;
 
     [Header("Collision (at starting size)")]
     public float collisionBuffer = 0.3f;
-    public float castRadius = 0.3f;
-    public float ignoreNearPlayerRadius = 2f;   
+    public float castRadius = 0.2f;
+    public float ignoreNearPlayerRadius = 2f;   // only applies to objects with a Rigidbody
     public bool ignoreMovableBodies = true;
+    public float collisionPushInTime = 0.12f;   // 0 = instant
+    public float collisionRecoverTime = 0.8f;   // how slowly it eases back out
 
     [Header("Size change")]
     public float scaleSmoothTime = 0.4f;
@@ -45,6 +47,7 @@ public class CameraController : MonoBehaviour
     private float userYaw, offset, offsetTarget, offsetVel, lastSign = 1f;
     private float blockedTimer;
     private float targetDistance, distanceVel;
+    private float curDist, curDistVel;
     private float baseScale, scaleFactor = 1f, scaleVel;
 
     Transform ScaleTransform => scaleSource != null ? scaleSource : player.transform;
@@ -79,7 +82,17 @@ public class CameraController : MonoBehaviour
         {
             float scroll = mouse.scroll.ReadValue().y;
             if (Mathf.Abs(scroll) > 0.01f)
+            {
+                // if a wall has pushed the camera in, zoom from where it actually is
+                float actual = curDist / s;
+                if (scroll > 0f && curDist > 0f && actual < targetDistance)
+                {
+                    targetDistance = actual;
+                    distance = actual;
+                    distanceVel = 0f;
+                }
                 targetDistance = Mathf.Clamp(targetDistance - scroll * zoomSpeed, minDistance, maxDistance);
+            }
 
             if (mouse.rightButton.isPressed)
             {
@@ -91,7 +104,7 @@ public class CameraController : MonoBehaviour
         distance = Mathf.SmoothDamp(distance, targetDistance, ref distanceVel, zoomSmoothTime);
         float wanted = distance * s;
 
-      
+        // Decide pan offset (hysteresis + delay)
         float userFree = FreeDistance(pivot, userYaw, wanted, s);
         if (userFree >= wanted * clearFraction)
         {
@@ -117,7 +130,13 @@ public class CameraController : MonoBehaviour
 
         float yaw = userYaw + offset;
         Quaternion rot = Quaternion.Euler(pitch, yaw, 0f);
-        transform.position = pivot + rot * Vector3.back * FreeDistance(pivot, yaw, wanted, s);
+
+        float freeDist = FreeDistance(pivot, yaw, wanted, s);
+        if (curDist <= 0f) curDist = freeDist;
+        float smooth = freeDist < curDist ? collisionPushInTime : collisionRecoverTime;
+        curDist = Mathf.SmoothDamp(curDist, freeDist, ref curDistVel, smooth);
+
+        transform.position = pivot + rot * Vector3.back * curDist;
         transform.rotation = rot;
     }
 
@@ -133,7 +152,7 @@ public class CameraController : MonoBehaviour
             if (plus)  { lastSign =  1f; return  a; }
             if (minus) { lastSign = -1f; return -a; }
         }
-        return offsetTarget; 
+        return offsetTarget; // nowhere clear: stay, collision push-in handles it
     }
 
     float FreeDistance(Vector3 pivot, float yawAngle, float wanted, float s)
