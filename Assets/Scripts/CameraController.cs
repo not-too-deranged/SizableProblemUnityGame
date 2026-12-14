@@ -5,7 +5,7 @@ public class CameraController : MonoBehaviour
 {
     public GameObject player;
     public Transform scaleSource;
-    public LayerMask obstacleMask;           // must contain your walls
+    public LayerMask obstacleMask;        
 
     [Header("Framing (values at the starting character size)")]
     public float distance = 10f;
@@ -24,15 +24,17 @@ public class CameraController : MonoBehaviour
     public float maxPitch = 80f;
 
     [Header("Pan around walls")]
-    [Range(0.2f, 0.95f)] public float blockedFraction = 0.85f; // below this = pan away
-    [Range(0.5f, 1f)]    public float clearFraction   = 0.98f; // needed to count as clear
+    [Range(0.2f, 0.95f)] public float blockedFraction = 0.55f;
+    [Range(0.5f, 1f)]    public float clearFraction   = 0.85f;
     public float searchStep = 10f;
-    public float panSmoothTime = 0.2f;
+    public float panSmoothTime = 0.35f;
+    public float blockedDelay = 0.4f;
+    public float maxPanAngle = 90f;
 
     [Header("Collision (at starting size)")]
     public float collisionBuffer = 0.3f;
     public float castRadius = 0.3f;
-    public float ignoreNearPlayerRadius = 2f;   // only applies to objects with a Rigidbody
+    public float ignoreNearPlayerRadius = 2f;   
     public bool ignoreMovableBodies = true;
 
     [Header("Size change")]
@@ -41,6 +43,7 @@ public class CameraController : MonoBehaviour
     private readonly RaycastHit[] hits = new RaycastHit[16];
 
     private float userYaw, offset, offsetTarget, offsetVel, lastSign = 1f;
+    private float blockedTimer;
     private float targetDistance, distanceVel;
     private float baseScale, scaleFactor = 1f, scaleVel;
 
@@ -88,11 +91,27 @@ public class CameraController : MonoBehaviour
         distance = Mathf.SmoothDamp(distance, targetDistance, ref distanceVel, zoomSmoothTime);
         float wanted = distance * s;
 
-        // Decide pan offset (with hysteresis)
-        if (FreeDistance(pivot, userYaw, wanted, s) >= wanted * clearFraction)
+      
+        float userFree = FreeDistance(pivot, userYaw, wanted, s);
+        if (userFree >= wanted * clearFraction)
+        {
             offsetTarget = 0f;
-        else if (FreeDistance(pivot, userYaw + offsetTarget, wanted, s) < wanted * blockedFraction)
-            offsetTarget = FindClearOffset(pivot, wanted, s);
+            blockedTimer = 0f;
+        }
+        else
+        {
+            float curFree = FreeDistance(pivot, userYaw + offsetTarget, wanted, s);
+            if (curFree < wanted * blockedFraction)
+            {
+                blockedTimer += Time.deltaTime;
+                if (blockedTimer >= blockedDelay)
+                {
+                    offsetTarget = FindClearOffset(pivot, wanted, s);
+                    blockedTimer = 0f;
+                }
+            }
+            else blockedTimer = 0f;
+        }
 
         offset = Mathf.SmoothDampAngle(offset, offsetTarget, ref offsetVel, panSmoothTime);
 
@@ -105,7 +124,7 @@ public class CameraController : MonoBehaviour
     float FindClearOffset(Vector3 pivot, float wanted, float s)
     {
         float need = wanted * clearFraction;
-        for (float a = searchStep; a <= 180f; a += searchStep)
+        for (float a = searchStep; a <= maxPanAngle; a += searchStep)
         {
             bool plus  = FreeDistance(pivot, userYaw + a, wanted, s) >= need;
             bool minus = FreeDistance(pivot, userYaw - a, wanted, s) >= need;
@@ -114,7 +133,7 @@ public class CameraController : MonoBehaviour
             if (plus)  { lastSign =  1f; return  a; }
             if (minus) { lastSign = -1f; return -a; }
         }
-        return offsetTarget; // nowhere clear: stay, collision push-in handles it
+        return offsetTarget; 
     }
 
     float FreeDistance(Vector3 pivot, float yawAngle, float wanted, float s)
