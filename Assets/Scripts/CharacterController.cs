@@ -10,7 +10,6 @@ public class BasicWalker : MonoBehaviour
 
     [Header("Running")]
     public float runSpeed = 10f;
-  
 
     [Header("Jumping")]
     public float jumpHeight = 1.5f;
@@ -32,6 +31,8 @@ public class BasicWalker : MonoBehaviour
     public LayerMask grabMask = ~0;
     public bool debugLogs = true;
     public Rigidbody GrabbedRb => grabbedRb;
+    public bool allowSideways = true;
+    public float sidewaysSpeed = 1.5f;
 
     private CharacterController controller;
     private Animator animator;
@@ -52,7 +53,6 @@ public class BasicWalker : MonoBehaviour
     private static readonly int IsPushingHash = Animator.StringToHash("IsPushing");
     private static readonly int IsPullingHash = Animator.StringToHash("IsPulling");
     private static readonly int IsRunningHash = Animator.StringToHash("IsRunning");
-
 
     void Start()
     {
@@ -133,21 +133,26 @@ public class BasicWalker : MonoBehaviour
 
         float currentSpeed = isCrawling ? crawlSpeed : (isRunning ? runSpeed : walkSpeed);
         Vector3 move = inputDirection * currentSpeed;
-            
 
         float axis = 0f;
+        float sideAxis = 0f;
         if (grabbedRb != null)
         {
-            axis = Vector3.Dot(inputDirection, grabDirection); 
+            axis = Vector3.Dot(inputDirection, grabDirection);
             move = grabDirection * axis * grabSpeed;
 
-            /*if (debugLogs && Mathf.Abs(axis) > 0.01f)
-                Debug.Log("axis: " + axis + " dir: " + grabDirection);*/
+            if (allowSideways)
+            {
+                Vector3 sideDir = Vector3.Cross(Vector3.up, grabDirection);
+                sideAxis = Vector3.Dot(inputDirection, sideDir);
+                move += sideDir * sideAxis * sidewaysSpeed;
+            }
         }
 
         Vector3 before = transform.position;
         controller.Move((move + new Vector3(0f, velocity.y, 0f)) * Time.deltaTime);
 
+        // Grabbed object follows the character
         if (grabbedRb != null)
         {
             Vector3 delta = transform.position - before;
@@ -160,6 +165,7 @@ public class BasicWalker : MonoBehaviour
         {
             bool pushing = grabbedRb != null && axis > 0.1f;
             bool pulling = grabbedRb != null && axis < -0.1f;
+            bool sliding = grabbedRb != null && Mathf.Abs(sideAxis) > 0.1f;
 
             animator.SetFloat(SpeedHash, moving && grabbedRb == null ? 1f : 0f);
             animator.SetBool(IsGroundedHash, isGrounded);
@@ -168,7 +174,7 @@ public class BasicWalker : MonoBehaviour
             animator.SetBool(IsPushingHash, pushing);
             animator.SetBool(IsPullingHash, pulling);
 
-            bool freeze = (isCrawling && !moving) || (grabbedRb != null && !pushing && !pulling);
+            bool freeze = (isCrawling && !moving) || (grabbedRb != null && !pushing && !pulling && !sliding);
             animator.speed = freeze ? 0f : 1f;
         }
     }
@@ -205,24 +211,54 @@ public class BasicWalker : MonoBehaviour
         Vector3 origin = transform.position + Vector3.up * (0.5f * scale);
         float reach = grabReach * scale + controller.radius * transform.lossyScale.x;
 
-        if (Physics.Raycast(origin, transform.forward, out RaycastHit hit, reach, grabMask, QueryTriggerInteraction.Ignore))
+        if (!Physics.Raycast(origin, transform.forward, out RaycastHit hit, reach, grabMask, QueryTriggerInteraction.Ignore))
         {
-            // Door / interactable check comes first
-            var interactable = hit.collider.GetComponentInParent<IInteractable>();
-            if (interactable != null)
-            {
-                interactable.Interact(transform);
-                return;
-            }
-
-            if (hit.rigidbody != null)
-            {
-                // ... your existing collectible + grab code unchanged ...
-            }
-            else if (debugLogs) Debug.Log("Grab failed: nothing with a Rigidbody in front");
+            if (debugLogs) Debug.Log("Grab failed: nothing hit");
+            return;
         }
-        else if (debugLogs) Debug.Log("Grab failed: nothing hit");
+
+        if (debugLogs) Debug.Log("Hit: " + hit.collider.name);
+
+        // 1. Doors and other interactables
+        var interactable = hit.collider.GetComponentInParent<IInteractable>();
+        if (interactable != null)
+        {
+            interactable.Interact(transform);
+            return;
+        }
+
+        // 2. Collectibles and Rigidbody push/pull objects
+        if (hit.rigidbody == null)
+        {
+            if (debugLogs) Debug.Log("Grab failed: no Rigidbody or interactable");
+            return;
+        }
+
+        var collectible = hit.collider.GetComponentInParent<CollectibleItem>();
+        if (collectible != null)
+        {
+            collectible.Collect();
+            return;
+        }
+
+        grabbedRb = hit.rigidbody;
+        grabbedCols = grabbedRb.GetComponentsInChildren<Collider>();
+
+        grabDirection = -hit.normal;
+        grabDirection.y = 0f;
+        grabDirection.Normalize();
+
+        transform.rotation = Quaternion.LookRotation(grabDirection);
+
+        wasKinematic = grabbedRb.isKinematic;
+        grabbedRb.isKinematic = true;
+
+        foreach (var c in grabbedCols)
+            Physics.IgnoreCollision(controller, c, true);
+
+        if (debugLogs) Debug.Log("Grabbed " + grabbedRb.name);
     }
+
     void Release()
     {
         if (grabbedRb == null) return;
