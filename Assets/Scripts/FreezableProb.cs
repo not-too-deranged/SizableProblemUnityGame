@@ -85,4 +85,5 @@ public class FreezableProp : MonoBehaviour
         Freeze();
         transform.SetPositionAndRotation(startPos, startRot);
     }
+    
 }

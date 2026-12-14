@@ -269,6 +269,12 @@ public class BasicWalker : MonoBehaviour
             Physics.IgnoreCollision(controller, c, false);
 
         grabbedRb.isKinematic = wasKinematic;
+
+        var prop = grabbedRb.GetComponent<FreezableProp>();
+        if (prop != null) prop.Unfreeze();
+
+        grabbedRb.WakeUp();
+
         grabbedRb = null;
         grabbedCols = null;
     }
