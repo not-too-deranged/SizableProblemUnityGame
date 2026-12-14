@@ -5,21 +5,32 @@ using UnityEngine.InputSystem;
 public class FlowerPot : MonoBehaviour
 {
     [SerializeField] private int[] ingredientIds = new int[3];
-    [SerializeField] private GameObject flower;    
+    [SerializeField] private GameObject flower;
     [SerializeField] private float growTime = 2f;
-    [SerializeField] private int rewardItemId = -1; 
+    [SerializeField] private string successMessage = "The flower has bloomed";
+    [SerializeField] private int rewardItemId = -1;
+    [SerializeField] private float useDistance = 3f;
 
-    private bool playerNear;
+    private Transform player;
     private bool planted;
 
-    void OnTriggerEnter(Collider other) { if (other.CompareTag("Player")) playerNear = true; }
-    void OnTriggerExit(Collider other)  { if (other.CompareTag("Player")) playerNear = false; }
+    void Start()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p != null) player = p.transform;
+        else Debug.LogError("FlowerPot: no object tagged Player found");
+    }
 
     void Update()
     {
-        if (planted || !playerNear) return;
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (planted || player == null) return;
+        if (Vector3.Distance(player.position, transform.position) > useDistance) return;
+
+        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        {
+            Debug.Log("FlowerPot: F pressed in range");
             TryPlant();
+        }
     }
 
     void TryPlant()
@@ -36,10 +47,11 @@ public class FlowerPot : MonoBehaviour
         foreach (int id in ingredientIds) Inventory.Instance.Use(id);
 
         planted = true;
+        Inventory.Instance.ShowMessage(successMessage);
         StartCoroutine(Grow());
     }
 
-   IEnumerator Grow()
+    IEnumerator Grow()
     {
         Vector3 fullScale = flower.transform.localScale;
         flower.transform.localScale = Vector3.zero;
@@ -53,6 +65,6 @@ public class FlowerPot : MonoBehaviour
         flower.transform.localScale = fullScale;
 
         if (rewardItemId >= 0)
-            Inventory.Instance.Grant(rewardItemId); // shows "Received [item]"
+            Inventory.Instance.Grant(rewardItemId);
     }
 }

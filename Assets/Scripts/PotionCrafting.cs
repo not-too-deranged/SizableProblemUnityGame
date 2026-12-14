@@ -3,16 +3,25 @@ using UnityEngine.InputSystem;
 
 public class PotionCrafting : MonoBehaviour
 {
-    [SerializeField] private int[] ingredientIds; 
-    [SerializeField] private int potionId = 10;
-    private bool playerNear;
+    [SerializeField] private int[] ingredientIds;
+    [SerializeField] private int potionItemId = 10;
+    [SerializeField] private float useDistance = 3f;
 
-    void OnTriggerEnter(Collider other) { if (other.CompareTag("Player")) playerNear = true; }
-    void OnTriggerExit(Collider other)  { if (other.CompareTag("Player")) playerNear = false; }
+    private Transform player;
+
+    void Start()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p != null) player = p.transform;
+        else Debug.LogError("PotionCrafting: no object tagged Player found");
+    }
 
     void Update()
     {
-        if (playerNear && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (player == null) return;
+        if (Vector3.Distance(player.position, transform.position) > useDistance) return;
+
+        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
             Craft();
     }
 
@@ -26,7 +35,9 @@ public class PotionCrafting : MonoBehaviour
                 return;
             }
         }
+
         foreach (int id in ingredientIds) Inventory.Instance.Use(id);
-        Inventory.Instance.Grant(potionId); 
+
+        Inventory.Instance.Grant(potionItemId);
     }
 }
