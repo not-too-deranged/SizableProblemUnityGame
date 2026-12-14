@@ -1,60 +1,84 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class Door : MonoBehaviour
+public interface IInteractable
 {
-    [SerializeField] private float openAngle = 90f;
-    [SerializeField] private float openTime = 1.5f;
-    [SerializeField] private float winDelay = 2f;
-    [SerializeField] private GameObject winScreen;
-    [SerializeField] private int requiredItemId = -1; // -1 = no item needed
+    void Interact(Transform user);
+}
 
-    private bool playerNear;
-    private bool opened;
+public class Door : MonoBehaviour, IInteractable
+{
+    public enum Axis { X, Y, Z }
 
-    void OnTriggerEnter(Collider other) { if (other.CompareTag("Player")) playerNear = true; }
-    void OnTriggerExit(Collider other)  { if (other.CompareTag("Player")) playerNear = false; }
+    [Header("Door Settings")]
+    public Axis rotationAxis = Axis.Y;
+    public float openAngle = 90f;
+    public float speed = 4f;
+    public bool locked = false;
+    public bool swingAwayFromPlayer = true;
+
+    [Header("Win Screen")]
+    public bool triggersWin = true;
+    public GameObject winScreen;
+    public float winDelay = 2f;
+    public bool pauseGameOnWin = true;
+
+    private bool isOpen;
+    private bool winShown;
+    private Quaternion closedRot;
+    private Quaternion openRot;
+
+    Vector3 AxisVector()
+    {
+        switch (rotationAxis)
+        {
+            case Axis.X: return Vector3.right;
+            case Axis.Z: return Vector3.forward;
+            default:     return Vector3.up;
+        }
+    }
+
+    void Start()
+    {
+        closedRot = transform.localRotation;
+        openRot = closedRot * Quaternion.AngleAxis(openAngle, AxisVector());
+        if (winScreen != null) winScreen.SetActive(false);
+    }
+
+    public void Interact(Transform user)
+    {
+        if (locked) return;
+
+        if (!isOpen)
+        {
+            float side = 1f;
+            if (swingAwayFromPlayer)
+                side = Vector3.Dot(transform.forward, user.position - transform.position) >= 0f ? -1f : 1f;
+            openRot = closedRot * Quaternion.AngleAxis(openAngle * side, AxisVector());
+
+            if (triggersWin && !winShown)
+            {
+                winShown = true;
+                StartCoroutine(ShowWinScreen());
+            }
+        }
+
+        isOpen = !isOpen;
+    }
+
+    IEnumerator ShowWinScreen()
+    {
+        yield return new WaitForSeconds(winDelay);
+        if (winScreen != null) winScreen.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        if (pauseGameOnWin) Time.timeScale = 0f;
+    }
 
     void Update()
     {
-        if (opened || !playerNear) return;
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-            TryOpen();
+        Quaternion target = isOpen ? openRot : closedRot;
+        transform.localRotation = Quaternion.Slerp(transform.localRotation, target, speed * Time.deltaTime);
     }
-
-    void TryOpen()
-    {
-        if (requiredItemId >= 0)
-        {
-            if (!Inventory.Instance.Has(requiredItemId))
-            {
-                Inventory.Instance.ShowMessage("The door is locked");
-                return;
-            }
-            Inventory.Instance.Use(requiredItemId);
-        }
-        opened = true;
-        StartCoroutine(OpenAndWin());
-    }
-
-    IEnumerator OpenAndWin()
-    {
-        Quaternion from = transform.rotation;
-        Quaternion to = from * Quaternion.Euler(0f, openAngle, 0f);
-
-        for (float t = 0; t < openTime; t += Time.deltaTime)
-        {
-            transform.rotation = Quaternion.Slerp(from, to, t / openTime);
-            yield return null;
-        }
-        transform.rotation = to;
-
-        yield return new WaitForSeconds(winDelay);
-
-        winScreen.SetActive(true);
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        Time.timeScale = 0f;
-    }
-}  
+}
