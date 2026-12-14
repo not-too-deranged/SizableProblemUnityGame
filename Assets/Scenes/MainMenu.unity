@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rules
+  m_text: Info
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1246,7 +1246,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: Oh no, it seems you have found yourself in a witches hut! And what is this? You also seem unreasonable small. The witch must want to cook you into her stew. Better get out while you can.  But you seem to be too small to open the door....maybe the witch has some sort of potion in her book that could help you? Surely the ingredients can be found around here and a cauldron is also already here...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1657,7 +1657,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CONTROLS\n\nW / Up Arrow \u2013 Move forward\nS / Down Arrow \u2013 Move backward\nA / Left Arrow \u2013 Move left\nD / Right Arrow \u2013 Move right\nSpace \u2013 Jump\nX \u2013 Crawl / Stand up\nE \u2013 Push/Pull/Grab\nI  \u2013  Open Inventory\nEsc \u2013  Open Menu\n1, 2, 3, \u2013  Change Camera\nScroll \u2013  Zoom Camera\n\nTips:\n- Movement is relative to the camera.\n- You can't jump while crawling.\n- You can't stand up if something is above you."
+  m_text: "CONTROLS\n\nW / Up Arrow \u2013 Move forward\nS / Down Arrow \u2013 Move backward\nA / Left Arrow \u2013 Move left\nD / Right Arrow \u2013 Move right\nSpace \u2013 Jump\nX \u2013 Crawl / Stand up\nE \u2013 Push/Pull/Grab/Flip\nF \u2013  Grow/Mix items\nI  \u2013  Open Inventory\nEsc \u2013  Open Menu\n1, 2, 3, \u2013  Change Camera\nScroll \u2013  Zoom Camera\n\nTips:\n- Movement is relative to the camera.\n- You can't jump while crawling.\n- You can't stand up if something is above you."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
