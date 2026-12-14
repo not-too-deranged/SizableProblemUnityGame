@@ -14217,6 +14217,11 @@ MonoBehaviour:
   m_EditMode: 0
   m_FlipNormals: 0
   isOnGrid: 1
+--- !u!4 &17682565 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 1da1c0220f154654db607bfbdae2c3bd, type: 3}
+  m_PrefabInstance: {fileID: 2080851058}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &18187814
 Mesh:
   m_ObjectHideFlags: 0
