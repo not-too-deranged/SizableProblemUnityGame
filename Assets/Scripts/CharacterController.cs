@@ -257,6 +257,8 @@ public class BasicWalker : MonoBehaviour
             Physics.IgnoreCollision(controller, c, true);
 
         if (debugLogs) Debug.Log("Grabbed " + grabbedRb.name);
+        MemoryCard card = grabbedRb.GetComponent<MemoryCard>();
+        if (card != null) card.OnGrabbed();
     }
 
     void Release()

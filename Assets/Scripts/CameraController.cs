@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 public class CameraController : MonoBehaviour
 {
     public GameObject player;
-    public Transform scaleSource;          
-    public LayerMask obstacleMask;
+    public Transform scaleSource;
+    public LayerMask obstacleMask;           // must contain your walls
 
     [Header("Framing (values at the starting character size)")]
     public float distance = 10f;
@@ -23,10 +23,16 @@ public class CameraController : MonoBehaviour
     public float minPitch = 15f;
     public float maxPitch = 80f;
 
+    [Header("Pan around walls")]
+    [Range(0.2f, 0.95f)] public float blockedFraction = 0.85f; // below this = pan away
+    [Range(0.5f, 1f)]    public float clearFraction   = 0.98f; // needed to count as clear
+    public float searchStep = 10f;
+    public float panSmoothTime = 0.2f;
+
     [Header("Collision (at starting size)")]
     public float collisionBuffer = 0.3f;
-    public float castRadius = 0.2f;
-    public float ignoreNearPlayerRadius = 2f;
+    public float castRadius = 0.3f;
+    public float ignoreNearPlayerRadius = 2f;   // only applies to objects with a Rigidbody
     public bool ignoreMovableBodies = true;
 
     [Header("Size change")]
@@ -34,7 +40,8 @@ public class CameraController : MonoBehaviour
 
     private readonly RaycastHit[] hits = new RaycastHit[16];
 
-    private float yaw, targetDistance, distanceVel;
+    private float userYaw, offset, offsetTarget, offsetVel, lastSign = 1f;
+    private float targetDistance, distanceVel;
     private float baseScale, scaleFactor = 1f, scaleVel;
 
     Transform ScaleTransform => scaleSource != null ? scaleSource : player.transform;
@@ -44,20 +51,15 @@ public class CameraController : MonoBehaviour
         baseScale = Mathf.Max(ScaleTransform.lossyScale.y, 0.0001f);
 
         Vector3 pivot = player.transform.position + Vector3.up * height;
-        Vector3 toCam = transform.position - pivot;
-
-        distance = Mathf.Clamp(toCam.magnitude, minDistance, maxDistance);
+        distance = Mathf.Clamp((transform.position - pivot).magnitude, minDistance, maxDistance);
         targetDistance = distance;
 
         Vector3 e = transform.eulerAngles;
-        yaw = e.y;
+        userYaw = e.y;
         pitch = Mathf.Clamp(NormalizeAngle(e.x), minPitch, maxPitch);
     }
 
-    static float NormalizeAngle(float a)
-    {
-        return a > 180f ? a - 360f : a;
-    }
+    static float NormalizeAngle(float a) => a > 180f ? a - 360f : a;
 
     void LateUpdate()
     {
@@ -74,30 +76,53 @@ public class CameraController : MonoBehaviour
         {
             float scroll = mouse.scroll.ReadValue().y;
             if (Mathf.Abs(scroll) > 0.01f)
-                targetDistance = Mathf.Clamp(targetDistance - scroll * zoomSpeed,
-                                             minDistance, maxDistance);
+                targetDistance = Mathf.Clamp(targetDistance - scroll * zoomSpeed, minDistance, maxDistance);
 
             if (mouse.rightButton.isPressed)
             {
                 Vector2 d = mouse.delta.ReadValue();
-                yaw += d.x * sensitivity;
+                userYaw += d.x * sensitivity;
                 pitch = Mathf.Clamp(pitch - d.y * sensitivity, minPitch, maxPitch);
             }
         }
         distance = Mathf.SmoothDamp(distance, targetDistance, ref distanceVel, zoomSmoothTime);
+        float wanted = distance * s;
 
+        // Decide pan offset (with hysteresis)
+        if (FreeDistance(pivot, userYaw, wanted, s) >= wanted * clearFraction)
+            offsetTarget = 0f;
+        else if (FreeDistance(pivot, userYaw + offsetTarget, wanted, s) < wanted * blockedFraction)
+            offsetTarget = FindClearOffset(pivot, wanted, s);
+
+        offset = Mathf.SmoothDampAngle(offset, offsetTarget, ref offsetVel, panSmoothTime);
+
+        float yaw = userYaw + offset;
         Quaternion rot = Quaternion.Euler(pitch, yaw, 0f);
-        transform.position = pivot + rot * Vector3.back * FreeDistance(pivot, rot, s);
+        transform.position = pivot + rot * Vector3.back * FreeDistance(pivot, yaw, wanted, s);
         transform.rotation = rot;
     }
 
-    float FreeDistance(Vector3 pivot, Quaternion rot, float s)
+    float FindClearOffset(Vector3 pivot, float wanted, float s)
     {
-        float scaledDistance = distance * s;
-        if (obstacleMask.value == 0) return scaledDistance;
+        float need = wanted * clearFraction;
+        for (float a = searchStep; a <= 180f; a += searchStep)
+        {
+            bool plus  = FreeDistance(pivot, userYaw + a, wanted, s) >= need;
+            bool minus = FreeDistance(pivot, userYaw - a, wanted, s) >= need;
 
-        Vector3 dir = rot * Vector3.back;
-        int n = Physics.SphereCastNonAlloc(pivot, castRadius * s, dir, hits, scaledDistance,
+            if (plus && minus) return a * lastSign;
+            if (plus)  { lastSign =  1f; return  a; }
+            if (minus) { lastSign = -1f; return -a; }
+        }
+        return offsetTarget; // nowhere clear: stay, collision push-in handles it
+    }
+
+    float FreeDistance(Vector3 pivot, float yawAngle, float wanted, float s)
+    {
+        if (obstacleMask.value == 0) return wanted;
+
+        Vector3 dir = Quaternion.Euler(pitch, yawAngle, 0f) * Vector3.back;
+        int n = Physics.SphereCastNonAlloc(pivot, castRadius * s, dir, hits, wanted,
                                            obstacleMask, QueryTriggerInteraction.Ignore);
 
         Vector3 playerPos = player.transform.position;
@@ -109,17 +134,18 @@ public class CameraController : MonoBehaviour
             Collider c = hits[i].collider;
             if (c.transform.IsChildOf(player.transform)) continue;
 
-            if (ignoreMovableBodies && c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic)
-                continue;
-
-            Vector3 closest = c.ClosestPoint(playerPos);
-            if ((closest - playerPos).sqrMagnitude < ignoreR * ignoreR)
-                continue;
+            Rigidbody rb = c.attachedRigidbody;
+            if (rb != null)
+            {
+                if (ignoreMovableBodies && !rb.isKinematic) continue;
+                Vector3 closest = c.ClosestPoint(playerPos);
+                if ((closest - playerPos).sqrMagnitude < ignoreR * ignoreR) continue;
+            }
 
             if (hits[i].distance < best) best = hits[i].distance;
         }
 
-        if (best == float.MaxValue) return scaledDistance;
-        return Mathf.Clamp(best - collisionBuffer * s, minDistance * s, scaledDistance);
+        if (best == float.MaxValue) return wanted;
+        return Mathf.Clamp(best - collisionBuffer * s, minDistance * s * 0.5f, wanted);
     }
 }
